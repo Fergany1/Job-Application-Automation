@@ -1,0 +1,145 @@
+{
+  "personal": {
+    "fullName": "Abdelrhman Ahmed Fergany",
+    "jobTitle": "Frontend Web Developer",
+    "location": "Minya, Egypt",
+    "phone": "+20 122 156 7744",
+    "email": "abdelrhmanfergany0@gmail.com",
+    "linkedin": "https://linkedin.com/in/abdelrhmanfergany",
+    "github": "https://github.com/Fergany1"
+  },
+  "professional": {
+    "summary": "Frontend Web Developer building responsive, component-based web applications with React.js, JavaScript (ES6+), HTML5, CSS3, and Tailwind CSS. Hands-on experience with REST APIs, state management (Context API, Hooks), bilingual English/Arabic (RTL) interfaces, and Vite/Git/GitHub. Seeking a Frontend Developer role to build clean, user-focused interfaces and grow with a team.",
+    "roles": [
+      "Frontend Web Developer",
+      "Frontend Developer"
+    ],
+    "skills": {
+      "frontend": [
+        "React.js",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Responsive Web Design",
+        "Mobile-First Design"
+      ],
+      "reactEcosystem": [
+        "React Hooks",
+        "Custom Hooks",
+        "Context API",
+        "State Management",
+        "Client-Side Routing",
+        "Component-Based Architecture",
+        "Vite"
+      ],
+      "apisAndBrowser": [
+        "REST APIs",
+        "Fetch API",
+        "localStorage",
+        "Blob API",
+        "Web Share API",
+        "PDF Generation (html2pdf.js)",
+        "RTL/Arabic Layout"
+      ],
+      "toolsAndWorkflow": [
+        "Git",
+        "GitHub",
+        "Git Flow",
+        "GitHub Pages",
+        "VS Code"
+      ],
+      "additional": [
+        "SQL",
+        "Microsoft SQL Server (SSMS)",
+        "SQLite",
+        "Python",
+        "Jupyter Notebook"
+      ]
+    }
+  },
+  "projects": [
+    {
+      "name": "Bilingual Invoice & Contract Generator",
+      "technologies": [
+        "React.js",
+        "Vite",
+        "Context API",
+        "html2pdf.js"
+      ],
+      "highlights": [
+        "Built a React app that generates invoices and contracts in English or Arabic, with right-to-left layout, Arabic typography, and print/PDF export.",
+        "Centralized invoice logic including discount, tax, balance due, multi-currency, and due dates in a reusable function.",
+        "Used Context-based state and localStorage autosave.",
+        "Added WhatsApp sharing, Web Share API, saved clients, and form validation.",
+        "Deployed on GitHub Pages and tested on mobile."
+      ]
+    },
+    {
+      "name": "ShopFlow",
+      "technologies": [
+        "React.js",
+        "Context API",
+        "Custom Hooks",
+        "Client-Side Routing"
+      ],
+      "highlights": [
+        "Developed an e-commerce front-end as a React SPA with reusable components and client-side routing.",
+        "Managed global state with the Context API and encapsulated reusable logic in custom hooks."
+      ]
+    },
+    {
+      "name": "Giphy GIFs App",
+      "technologies": [
+        "JavaScript",
+        "REST API",
+        "Fetch API"
+      ],
+      "highlights": [
+        "Integrated the Giphy REST API with asynchronous Fetch requests to search and browse GIFs.",
+        "Rendered results dynamically through DOM manipulation and added image download with the Blob API.",
+        "Deployed to GitHub Pages."
+      ]
+    },
+    {
+      "name": "Product Management System (CRUDS)",
+      "technologies": [
+        "JavaScript",
+        "DOM",
+        "localStorage"
+      ],
+      "highlights": [
+        "Built a full CRUD app (create, read, update, delete) with data persisted in localStorage.",
+        "Added real-time search by category and title, CSV export for Excel, and GitHub Pages deployment."
+      ]
+    },
+    {
+      "name": "FocusTimer",
+      "technologies": [
+        "React.js",
+        "Vite"
+      ],
+      "highlights": [
+        "Built a customizable Pomodoro timer in React and Vite with focus and break intervals per activity, driven by React state for real-time countdown updates."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Sadat Academy",
+      "degree": "Bachelor's Degree in Computer Science",
+      "startYear": 2021,
+      "endYear": 2024
+    }
+  ],
+  "languages": [
+    {
+      "name": "Arabic",
+      "proficiency": "Native"
+    },
+    {
+      "name": "English",
+      "proficiency": "Not specified"
+    }
+  ]
+}
