@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+data/CV.pdf
+data/applied-jobs.json
+data/profile.json
+user-data/
+playwright-report/
+test-results/
