@@ -18,7 +18,7 @@ export const JobSchema = z.object({
 export type Job = z.infer<typeof JobSchema>;
 
 export const JobStatusSchema = z.enum([
-    "new", "shortListed","drafted",
+    "new", "shortlisted","drafted",
     "filled", "applied", "skipped",
     "expired",
 ]);
@@ -28,7 +28,7 @@ export const TrackedJobSchema = z.object({
     job: JobSchema,
     score: z.number().min(0).max(100),
     reasons: z.array(z.string()),
-    status: JobSourceSchema,
+    status: JobStatusSchema,
     firstSeen: z.string(),
     updatedAt: z.string(),
 });
