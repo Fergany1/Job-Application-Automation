@@ -1,56 +1,36 @@
-import { Interface } from "node:readline";
+import { z } from "zod";
 
-export interface PersonalInfo {
-    fullName: string;
-    jobTitle: string;
-    location: string;
-    phone: string;
-    email: string;
-    linkedIn?: string;
-    github?: string
-}
+export const JobSourceSchema = z.enum(["greenhouse" , "lever" , "ashby", "remotive"]);
 
-export interface ProfessionalInfo {
-    roles: string[];
-    skills: object[];
-    yearsOfExperience: number;
-}
+export const JobSchema = z.object({
+    id: z.string(),
+    source: JobSourceSchema,
+    company: z.string(),
+    title: z.string(),
+    location: z.string(),
+    remote: z.boolean(),
+    url: z.url(),
+    applyUrl: z.url(),
+    description: z.string(),
+    postedAt: z.string().optional(),
+});
 
-export interface UserProfile {
-    personal: PersonalInfo;
-    professional: ProfessionalInfo;
-}
+export type Job = z.infer<typeof JobSchema>;
 
-export type ApplicationStatus = 
-    | 'discovered'
-    | 'submitted'
-    | 'rejected'
-    | 'pending-review'
-    | 'interview'
-    | 'failed'
+export const JobStatusSchema = z.enum([
+    "new", "shortListed","drafted",
+    "filled", "applied", "skipped",
+    "expired",
+]);
+export type JobStatus = z.infer<typeof JobStatusSchema>;
 
-export interface JobApplication {
-    id: string;
-    company: string;
-    position: string;
-    status: ApplicationStatus;
-    jobUrl: string;
-    platform: string;
-    appliedAt?: string;
-    notes?: string;
-}
+export const TrackedJobSchema = z.object({
+    job: JobSchema,
+    score: z.number().min(0).max(100),
+    reasons: z.array(z.string()),
+    status: JobSourceSchema,
+    firstSeen: z.string(),
+    updatedAt: z.string(),
+});
 
-export interface FromFields {
-    name: string;
-    label: string;
-    type: string;
-    required: string;
-    options?: string;
-}
-
-export interface FieldMapping {
-    fileName: string
-    profileKey?: string
-    answer?: string
-    confidence: number
-}
+export type TrackedJob = z.infer<typeof TrackedJobSchema>;
