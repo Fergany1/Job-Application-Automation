@@ -1,23 +1,17 @@
-import { JobSchema } from "./types/index.js";
+import { fetchGreenhouse } from "./sources/greenhouse.js";
 
-const good = {
-    id: 'greenhouse:123',
-    source: 'greenhouse',
-    company: 'Acme',
-    title: 'Fontend Developer',
-    location: 'Remote',
-    reomte: true,
-    url: "https://example.com/jobs/123",
-    applyUrl: "https://example.com/jobs/123/apply",
-    description: "Build React apps.",
-};
+const token = process.argv[2] ?? 'stripe';
 
-const bad = { ...good, url: "not-a-url", remote:"yes"};
+try{
+    const jobs =await fetchGreenhouse(token);
+    console.log(`${token}: ${jobs.length} Jobs`);
+    
+    const frontend = jobs.filter((j) => /\b(front[\s-]?end|react|ui)\b/i.test(j.title));
 
-for (const [label, data] of [["good", good], ["bad", bad]] as const){
-    const result = JobSchema.safeParse(data);
-    console.log(label, "->" , result.success ? 
-        "valid" :
-        result.error.issues.map((i) =>
-            `${i.path.join(".")}: ${i.message}`))
+    for(const j of frontend.slice(0,20)){
+        console.log(` -${j.title} | ${j.location} | remote= ${j.remote}`)
+    }
+}catch(err){
+    console.error("Fetch Failed , ", err instanceof Error ? err.message : err);
+    process.exitCode = 1
 }
