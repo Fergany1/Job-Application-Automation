@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { JobSchema } from "../types/index.js";
 import type { Job } from "../types/index.js";
+import { htmlToText } from "../utlis/htmlToText.js";
 
 const RawJobSchema = z.object({
     id: z.number(),
@@ -11,23 +12,11 @@ const RawJobSchema = z.object({
     updated_at: z.string().optional()
 })
 
-export function htmlToText( html: string): string{
-    return html
-    .replaceAll('&lt;' , '<')
-    .replaceAll('&gt;' , '>')
-    .replaceAll('&quot;' , '"')
-    .replaceAll('&#39;' , "'")
-    .replaceAll('&nbsp;' , " ")
-    .replaceAll('&amp;' , "&")
-    .replace(/<(br|\/p|\/li|\/h[1-6]\s*\/?)>/gi , "\n")
-    .replace(/<[^>]*>/g , " ")
-    .replace(/<[ \t]+/g , " ")
-    .replace(/\n\s*\n+/g , "\n")
-    .trim();
-}
+
 
 export async function fetchGreenhouse(token: string): Promise<Job[]> {
     const url = `https://boards-api.greenhouse.io/v1/boards/${token}/jobs?content=true`;
+    // const url = `https://api.lever.co/v0/postings/${token}?mode=json`;
     const res = await fetch(url , { signal: AbortSignal.timeout(15_000)});
 
     if(!res.ok){
