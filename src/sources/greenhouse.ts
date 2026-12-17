@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { JobSchema } from "../types/index.js";
 import type { Job } from "../types/index.js";
-import { htmlToText } from "../utlis/htmlToText.js";
+import { htmlToText } from "../utils/htmlToText.js";
 
 const RawJobSchema = z.object({
     id: z.number(),

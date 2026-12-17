@@ -1,14 +1,21 @@
-import z from "zod";
-import { htmlToText } from "../utlis/htmlToText.js";
+import { z } from "zod";
+import { htmlToText } from "../utils/htmlToText.js";
 import type { Job } from "../types/index.js";
+import { JobSchema } from "../types/index.js";
+
 
 const RawLeverSchema = z.object({
-    id: z.number(),
+    id: z.string(),
     title: z.string(),
-    location: z.string(),
-    absolute_url: z.url(),
+    description: z.string(),
+    categories: z.object({
+        team: z.string().optional(),
+        location: z.string().optional(),
+    }).nullish(),
+    hostedUrl: z.url(),
+    applyUrl: z.url(),
     constent: z.string().optional(),
-    update_at: z.string().optional(),
+    posteAt: z.date(new Date().toISOString()).optional(),
 })
 
 export async function fetchLever(slug: string): Promise< Job[] >{
@@ -25,5 +32,32 @@ export async function fetchLever(slug: string): Promise< Job[] >{
     }
 
     const jobs: Job[] = [];
-    for(const item of body.data.)
+    for(const item of body.data){
+        const raw = RawLeverSchema.safeParse(item)
+        if(!raw.success){
+            console.warn(`[Lever: ${slug}] Skipped A Job`);
+            continue;
+        }
+
+        const r = raw.data;
+        const location = r.categories?.location ?? "unknown";
+
+        const normalized = JobSchema.safeParse({
+            id: `lever:${slug}:${r.id}`,
+            source: 'Lever',
+            company: slug,
+            location,
+            text: r.title,
+            remote: /remote/i.test(location),
+            url: r.hostedUrl,
+            applyUrl: r.applyUrl,
+            description: r.description,
+            
+        });
+
+        if(normalized.success) jobs.push(normalized.data)
+        else console.warn(`[Lever: ${slug}] Skipped A Job ${r.id}`, normalized.error.issues)
+    }
+
+    return jobs
 }
