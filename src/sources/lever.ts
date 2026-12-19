@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { string, z } from "zod";
 import { htmlToText } from "../utils/htmlToText.js";
 import type { Job } from "../types/index.js";
 import { JobSchema } from "../types/index.js";
@@ -6,17 +6,18 @@ import { JobSchema } from "../types/index.js";
 
 const RawLeverSchema = z.object({
     id: z.string(),
-    title: z.string(),
-    description: z.string(),
+    text: z.string(),
     categories: z.object({
-        team: z.string().optional(),
         location: z.string().optional(),
     }).nullish(),
     hostedUrl: z.url(),
     applyUrl: z.url(),
-    constent: z.string().optional(),
-    posteAt: z.date(new Date().toISOString()).optional(),
-})
+    workplaceType: z.string().optional(),
+    descriptionPlain: z.string().optional(),
+    additionalPlain: string().optional(),
+    createdAt: z.number().optional(),
+    lists: z.array(z.object({ text: z.string() , content: z.string() }))
+});
 
 export async function fetchLever(slug: string): Promise< Job[] >{
     const url = `https://api.lever.co/v0/postings/${slug}?mode=json`;
@@ -35,24 +36,34 @@ export async function fetchLever(slug: string): Promise< Job[] >{
     for(const item of body.data){
         const raw = RawLeverSchema.safeParse(item)
         if(!raw.success){
-            console.warn(`[Lever: ${slug}] Skipped A Job`);
+            console.warn(`[Lever: ${slug}] Skipped A Job`, raw.error.issues);
             continue;
         }
 
         const r = raw.data;
         const location = r.categories?.location ?? "unknown";
 
+        const listsText = (r.lists ?? [])
+            .map((l) => `${l.text}\n${htmlToText(l.content)}`)
+            .join("\n\n");
+
+        const description = [r.descriptionPlain, listsText , r.additionalPlain]
+            .filter(Boolean)
+            .join("\n\n");
+
         const normalized = JobSchema.safeParse({
             id: `lever:${slug}:${r.id}`,
-            source: 'Lever',
+            source: 'lever',
             company: slug,
             location,
-            text: r.title,
-            remote: /remote/i.test(location),
+            title: r.text,
+            remote: r.workplaceType === "remote" || /remote/i.test(location),
             url: r.hostedUrl,
-            applyUrl: r.applyUrl,
-            description: r.description,
-            
+            applyUrl: r.applyUrl,        
+            description,
+            ...(r.createdAt !== undefined
+                ? { postedAt: new Date(r.createdAt).toISOString() }
+                : {}),    
         });
 
         if(normalized.success) jobs.push(normalized.data)

@@ -1,9 +1,9 @@
-import { fetchGreenhouse } from "./sources/greenhouse.js";
+import { fetchLever } from "./sources/lever.js";
 
-const token = process.argv[2] ?? 'stripe';
+const token = process.argv[2] ?? 'palantir';
 
 try{
-    const jobs =await fetchGreenhouse(token);
+    const jobs =await fetchLever(token);
     console.log(`${token}: ${jobs.length} Jobs`);
     
     const frontend = jobs.filter((j) => /\b(front[\s-]?end|react|ui)\b/i.test(j.title));
